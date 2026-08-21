@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Kamu ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, rial;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      padding: 35px 25px;
+      text-align: center;
+      background: rgba(255,255,255,0.2);
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      color: white;
+    }
+
+    .heart {
+      font-size: 80px;
+      animation: denyut 1s infinite;
+    }
+
+    @keyframes denyut {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    h1 {
+      margin: 15px 0;
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 25px;
+      border-radius: 30px;
+      background: white;
+      color: #ff4f81;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    #pesan {
+      display: none;
+      margin-top: 25px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 25px;
+      animation: naik 5s linear infinite;
+    }
+
+    @keyframes naik {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="heart">❤️</div>
+
+    <h1>Hai Kamu 🥺</h1>
+
+    <p>
+      Aku cuma mau bilang satu hal...
+      <br>
+      Dari sekian banyak orang di dunia,
+      entah kenapa hati aku milih kamu. ❤️
+    </p>
+
+    <button onclick="tampilkanPesan()">
+      Klik Aku ❤️
+    </button>
+
+    <div id="pesan">
+      Aku sayang kamu lebih dari yang bisa aku jelasin. 🫶🏻❤️
+      <br><br>
+      Jangan pergi ya...
+    </div>
+  </div>
+
+  <script>
+    function tampilkanPesan() {
+      document.getElementById("pesan").style.display = "block";
+    }
+
+    function buatHati() {
+      const hati = document.createElement("div");
+
+      hati.className = "floating-heart";
+      hati.innerHTML = "❤️";
+      hati.style.left = Math.random() * 100 + "vw";
+      hati.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+      document.body.appendChild(hati);
+
+      setTimeout(() => {
+        hati.remove();
+      }, 7000);
+    }
+
+    setInterval(buatHati, 500);
+  </script>
+
+</body>
+</html>
